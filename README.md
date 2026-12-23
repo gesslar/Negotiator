@@ -328,7 +328,7 @@ Anyway, so as I say, you ...
 
 Oh. Someone's still here. Okay. _clears throat_
 
-This module has been brought to you today by the letters, F, and U. And by the
+This module has been brought to you today by the letters F, and U, and by the
 number 87.
 
 Also, all of my code here is under the 0BSD because seriously, and I cannot

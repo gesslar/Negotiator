@@ -15,7 +15,7 @@ export default class Schemer {
    * Creates a validator function from a schema URL
    *
    * @param {URL|string} url - The URL to fetch the schema from
-   * @param {object} [options={}] - AJV options
+   * @param {Record<string, any>} [options={}] - AJV options
    * @returns {Promise<(data: unknown) => boolean>} The AJV validator function, which may have additional properties (e.g., `.errors`)
    */
   static async fromUrl(url, options={}) {
@@ -50,8 +50,8 @@ export default class Schemer {
   /**
    * Creates a validator function from a schema object
    *
-   * @param {object} [schemaData={}] - Schema data object
-   * @param {object} [options={}] - AJV options
+   * @param {Record<string, unknown>} [schemaData={}] - Schema data object
+   * @param {Record<string, any>} [options={}] - AJV options
    * @returns {Promise<(data: unknown) => boolean>} The AJV validator function, which may have additional properties (e.g., `.errors`)
    */
   static async from(schemaData={}, options={}) {
@@ -64,8 +64,8 @@ export default class Schemer {
   /**
    * Creates a validator function from a schema object
    *
-   * @param {object} schema - The schema to compile
-   * @param {object} [options] - AJV options
+   * @param {Record<string, unknown>} schema - The schema to compile
+   * @param {Record<string, any>} [options] - AJV options
    * @returns {(data: unknown) => boolean} The AJV validator function, which may have additional properties (e.g., `.errors`)
    */
   static getValidator(schema, options = {allErrors: true, verbose: true}) {

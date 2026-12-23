@@ -1,7 +1,7 @@
 import {Contract as BrowserContract} from "../../browser/index.js"
 
 /**
- * @import {Terms} from "./Terms.js"
+ * @import Terms from "./Terms.js"
  */
 
 /**
@@ -14,9 +14,9 @@ export default class Contract extends BrowserContract {
    * Negotiates a contract between provider and consumer terms.
    * Node version — override point for file-based schema resolution.
    *
-   * @param {Terms|object} providerTerms - What the provider offers (Terms instance or plain definition)
-   * @param {Terms|object} consumerTerms - What the consumer expects (Terms instance or plain definition)
-   * @param {object} options - Configuration options
+   * @param {Terms|Record<string, unknown>} providerTerms - What the provider offers (Terms instance or plain definition)
+   * @param {Terms|Record<string, unknown>} consumerTerms - What the consumer expects (Terms instance or plain definition)
+   * @param {Record<string, any>} options - Configuration options
    * @param {Function} [options.debug] - Debug function
    * @returns {Promise<Contract>} Negotiated contract
    */
