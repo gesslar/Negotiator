@@ -1,7 +1,7 @@
-import type { Terms } from "./Terms.js";
+import type Terms from "./Terms.js";
 import type { ValidateFunction } from "ajv";
 /**
- * @import {Terms} from "./Terms.js"
+ * @import Terms from "./Terms.js"
  * @import {ValidateFunction} from "ajv"
  */
 /**
@@ -24,15 +24,6 @@ export default class Contract {
         debug?: Function;
     }): Promise<Contract>;
     /**
-     * Extracts the actual schema from a terms definition
-     *
-     * @param {object} definition - Terms definition with TLD descriptor
-     * @returns {object} Extracted schema content
-     * @throws {Sass} If definition structure is invalid
-     * @private
-     */
-    private static #extractSchemaFromTerms;
-    /**
      * Creates a contract from terms with schema validation
      *
      * @param {string} name - Contract identifier
@@ -43,12 +34,6 @@ export default class Contract {
      */
     static fromTerms(name: string, termsDefinition: object, validator?: ValidateFunction, debug?: Function): Contract;
     /**
-     * Performs negotiation between provider and consumer terms
-     *
-     * @private
-     */
-    private #negotiate;
-    /**
      * Validates data against this contract
      *
      * @param {object} data - Data to validate
@@ -56,16 +41,6 @@ export default class Contract {
      * @throws {Sass} If validation fails or contract not negotiated
      */
     validate(data: object): boolean;
-    /**
-     * Compares terms for compatibility
-     *
-     * @param {object} providerSchema - JSON Schema offered by provider
-     * @param {object} consumerSchema - JSON Schema expected by consumer
-     * @param {Array<string>} stack - Stack trace for nested validation
-     * @returns {{status: string, errors: Array<Sass>}} Result with status and errors
-     * @private
-     */
-    private #compareTerms;
     /**
      * Check if contract negotiation was successful
      *

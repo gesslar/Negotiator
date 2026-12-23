@@ -1,7 +1,7 @@
 import {Contract as BrowserContract} from "../../browser/index.js"
 
 /**
- * @import {Terms} from "./Terms.js"
+ * @import Terms from "./Terms.js"
  */
 
 /**

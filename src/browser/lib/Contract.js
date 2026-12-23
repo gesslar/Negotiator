@@ -2,7 +2,7 @@ import {Data, Sass} from "@gesslar/toolkit"
 import Schemer from "./Schemer.js"
 
 /**
- * @import {Terms} from "./Terms.js"
+ * @import Terms from "./Terms.js"
  * @import {ValidateFunction} from "ajv"
  */
 /**
@@ -44,7 +44,6 @@ export default class Contract {
    * @param {object} definition - Terms definition with TLD descriptor
    * @returns {object} Extracted schema content
    * @throws {Sass} If definition structure is invalid
-   * @private
    */
   static #extractSchemaFromTerms(definition) {
     // Must be a plain object
@@ -100,8 +99,6 @@ export default class Contract {
 
   /**
    * Performs negotiation between provider and consumer terms
-   *
-   * @private
    */
   #negotiate() {
     // Single-party contracts are only allowed when both are explicitly null
@@ -178,7 +175,6 @@ export default class Contract {
    * @param {object} consumerSchema - JSON Schema expected by consumer
    * @param {Array<string>} stack - Stack trace for nested validation
    * @returns {{status: string, errors: Array<Sass>}} Result with status and errors
-   * @private
    */
   #compareTerms(providerSchema, consumerSchema, stack = []) {
     const debug = this.#debug

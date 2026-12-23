@@ -8,10 +8,10 @@ export default class Terms extends BrowserTerms {
     /**
      * Parses terms data, handling file references
      *
-     * @param {string|object} termsData - Terms data or reference
-     * @param {DirectoryObject?} directoryObject - Directory context for file resolution
-     * @returns {Promise<object>} Parsed terms data
+     * @param {string|Record<string, unknown>} termsData - Terms data or reference
+     * @param {DirectoryObject} [directoryObject] - Directory context for file resolution
+     * @returns {Promise<Record<string, unknown>>} Parsed terms data
      */
-    static parse(termsData: string | object, directoryObject: DirectoryObject | null): Promise<object>;
+    static parse(termsData: string | Record<string, unknown>, directoryObject?: DirectoryObject): Promise<Record<string, unknown>>;
 }
 //# sourceMappingURL=Terms.d.ts.map
