@@ -20,9 +20,9 @@ export default class Contract {
   /**
    * Negotiates a contract between provider and consumer terms
    *
-   * @param {Terms|object} providerTerms - What the provider offers (Terms instance or plain definition)
-   * @param {Terms|object} consumerTerms - What the consumer expects (Terms instance or plain definition)
-   * @param {object} options - Configuration options
+   * @param {Terms|Record<string, unknown>} providerTerms - What the provider offers (Terms instance or plain definition)
+   * @param {Terms|Record<string, unknown>} consumerTerms - What the consumer expects (Terms instance or plain definition)
+   * @param {Record<string, any>} options - Configuration options
    * @param {Function} [options.debug] - Debug function
    * @returns {Promise<Contract>} Negotiated contract
    */
@@ -41,8 +41,8 @@ export default class Contract {
   /**
    * Extracts the actual schema from a terms definition
    *
-   * @param {object} definition - Terms definition with TLD descriptor
-   * @returns {object} Extracted schema content
+   * @param {Record<string, unknown>} definition - Terms definition with TLD descriptor
+   * @returns {Record<string, unknown>} Extracted schema content
    * @throws {Sass} If definition structure is invalid
    */
   static #extractSchemaFromTerms(definition) {
@@ -69,7 +69,7 @@ export default class Contract {
    * Creates a contract from terms with schema validation
    *
    * @param {string} name - Contract identifier
-   * @param {object} termsDefinition - The terms definition
+   * @param {Record<string, unknown>} termsDefinition - The terms definition
    * @param {ValidateFunction} [validator] - Optional AJV schema validator function with .errors property
    * @param {Function} [debug] - Debug function
    * @returns {Contract} New contract instance
@@ -143,7 +143,7 @@ export default class Contract {
   /**
    * Validates data against this contract
    *
-   * @param {object} data - Data to validate
+   * @param {Record<string, unknown>} data - Data to validate
    * @returns {boolean} True if valid
    * @throws {Sass} If validation fails or contract not negotiated
    */
@@ -171,8 +171,8 @@ export default class Contract {
   /**
    * Compares terms for compatibility
    *
-   * @param {object} providerSchema - JSON Schema offered by provider
-   * @param {object} consumerSchema - JSON Schema expected by consumer
+   * @param {Record<string, unknown>} providerSchema - JSON Schema offered by provider
+   * @param {Record<string, unknown>} consumerSchema - JSON Schema expected by consumer
    * @param {Array<string>} stack - Stack trace for nested validation
    * @returns {{status: string, errors: Array<Sass>}} Result with status and errors
    */
@@ -285,7 +285,7 @@ export default class Contract {
   /**
    * Get the provider terms (if any)
    *
-   * @returns {Terms|object|null} Provider terms
+   * @returns {Terms|Record<string, unknown>|null} Provider terms
    */
   get providerTerms() {
     return this.#providerTerms
@@ -294,7 +294,7 @@ export default class Contract {
   /**
    * Get the consumer terms (if any)
    *
-   * @returns {Terms|object|null} Consumer terms
+   * @returns {Terms|Record<string, unknown>|null} Consumer terms
    */
   get consumerTerms() {
     return this.#consumerTerms
@@ -303,7 +303,7 @@ export default class Contract {
   /**
    * Get the contract validator
    *
-   * @returns {(data: object) => boolean|null} The contract validator function
+   * @returns {(data: Record<string, unknown>) => boolean|null} The contract validator function
    */
   get validator() {
     return this.#validator

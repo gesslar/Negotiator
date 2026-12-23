@@ -18,18 +18,18 @@ export default class Schemer extends BrowserSchemer {
     /**
      * Creates a validator function from a schema object
      *
-     * @param {object} [schemaData={}] - Schema data object
-     * @param {object} [options={}] - AJV options
+     * @param {Record<string, unknown>} [schemaData={}] - Schema data object
+     * @param {Record<string, any>} [options={}] - AJV options
      * @returns {Promise<(data: unknown) => boolean>} The AJV validator function, which may have additional properties (e.g., `.errors`)
      */
-    static from(schemaData?: object, options?: object): Promise<(data: unknown) => boolean>;
+    static from(schemaData?: Record<string, unknown>, options?: Record<string, any>): Promise<(data: unknown) => boolean>;
     /**
      * Creates a validator function from a FileObject
      *
      * @param {FileObject} file - FileObject containing schema data
-     * @param {object} [options={}] - AJV options
+     * @param {Record<string, any>} [options={}] - AJV options
      * @returns {Promise<(data: unknown) => boolean>} The AJV validator function, which may have additional properties (e.g., `.errors`)
      */
-    static fromFile(file: FileObject, options?: object): Promise<(data: unknown) => boolean>;
+    static fromFile(file: FileObject, options?: Record<string, any>): Promise<(data: unknown) => boolean>;
 }
 //# sourceMappingURL=Schemer.d.ts.map
