@@ -76,8 +76,6 @@
   "dependencies": {
     "@gesslar/toolkit": "^6.0.4",
     "ajv": "^8.18.0",
-    "approve": "^0.0.12",
-    "install-scripts": "^1.2.0",
     "json5": "^2.2.3",
     "yaml": "^2.8.3"
   },
