@@ -1,3 +1,5 @@
+import type { Terms } from "./Terms.js";
+import type { ValidateFunction } from "ajv";
 /**
  * @import {Terms} from "./Terms.js"
  * @import {ValidateFunction} from "ajv"
@@ -8,6 +10,7 @@
  * one action provides and what another accepts.
  */
 export default class Contract {
+    #private;
     /**
      * Negotiates a contract between provider and consumer terms
      *
@@ -28,7 +31,7 @@ export default class Contract {
      * @throws {Sass} If definition structure is invalid
      * @private
      */
-    private static "__#private@#extractSchemaFromTerms";
+    private static #extractSchemaFromTerms;
     /**
      * Creates a contract from terms with schema validation
      *
@@ -40,6 +43,12 @@ export default class Contract {
      */
     static fromTerms(name: string, termsDefinition: object, validator?: ValidateFunction, debug?: Function): Contract;
     /**
+     * Performs negotiation between provider and consumer terms
+     *
+     * @private
+     */
+    private #negotiate;
+    /**
      * Validates data against this contract
      *
      * @param {object} data - Data to validate
@@ -47,6 +56,16 @@ export default class Contract {
      * @throws {Sass} If validation fails or contract not negotiated
      */
     validate(data: object): boolean;
+    /**
+     * Compares terms for compatibility
+     *
+     * @param {object} providerSchema - JSON Schema offered by provider
+     * @param {object} consumerSchema - JSON Schema expected by consumer
+     * @param {Array<string>} stack - Stack trace for nested validation
+     * @returns {{status: string, errors: Array<Sass>}} Result with status and errors
+     * @private
+     */
+    private #compareTerms;
     /**
      * Check if contract negotiation was successful
      *
@@ -71,7 +90,5 @@ export default class Contract {
      * @returns {(data: object) => boolean|null} The contract validator function
      */
     get validator(): (data: object) => boolean | null;
-    #private;
 }
-import type { ValidateFunction } from "ajv";
 //# sourceMappingURL=Contract.d.ts.map

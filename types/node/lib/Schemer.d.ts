@@ -1,3 +1,5 @@
+import { Schemer as BrowserSchemer } from "../../browser/index.js";
+import type { FileObject } from "@gesslar/toolkit";
 /**
  * @import {FileObject} from "@gesslar/toolkit"
  */
@@ -14,6 +16,14 @@
  */
 export default class Schemer extends BrowserSchemer {
     /**
+     * Creates a validator function from a schema object
+     *
+     * @param {object} [schemaData={}] - Schema data object
+     * @param {object} [options={}] - AJV options
+     * @returns {Promise<(data: unknown) => boolean>} The AJV validator function, which may have additional properties (e.g., `.errors`)
+     */
+    static from(schemaData?: object, options?: object): Promise<(data: unknown) => boolean>;
+    /**
      * Creates a validator function from a FileObject
      *
      * @param {FileObject} file - FileObject containing schema data
@@ -22,6 +32,4 @@ export default class Schemer extends BrowserSchemer {
      */
     static fromFile(file: FileObject, options?: object): Promise<(data: unknown) => boolean>;
 }
-import { Schemer as BrowserSchemer } from "../../browser/index.js";
-import type { FileObject } from "@gesslar/toolkit";
 //# sourceMappingURL=Schemer.d.ts.map
